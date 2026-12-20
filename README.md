@@ -40,7 +40,7 @@ Checks: `npm test` (unit tests), `npm run lint`, `npm run typecheck`, `npm run b
 
 ## Go live (about an hour)
 
-1. **Database**: create a Turso database (Vercel Marketplace or turso.tech), set `DATABASE_URL` and `DATABASE_AUTH_TOKEN`, then run `npm run db:migrate` against it.
+1. **Database**: create a Turso database (Vercel Marketplace or turso.tech). The app reads `DATABASE_URL`/`DATABASE_AUTH_TOKEN` or the `TURSO_DATABASE_URL`/`TURSO_AUTH_TOKEN` the Vercel integration sets. On Vercel, migrations run automatically on every deploy (`vercel-build`).
 2. **Deploy**: push to GitHub and import into Vercel (or any Node host). Set every variable from `.env.example`, with `APP_URL` as your domain and a random `SESSION_SECRET` and `CRON_SECRET`.
 3. **Stripe**: create the product with two monthly prices, set the price IDs, add a webhook to `https://<domain>/api/stripe/webhook` for `checkout.session.completed` and `customer.subscription.created/updated/deleted`, and turn on the Customer Portal.
 4. **Email**: verify your sending domain in Resend and set `EMAIL_FROM`.
