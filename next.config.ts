@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // The dashboard is per-user and fully dynamic, so we use classic dynamic rendering.
+  cacheComponents: false,
+  serverExternalPackages: ["@libsql/client", "twilio"],
   turbopack: {
     rules: {
       "*.css": {
