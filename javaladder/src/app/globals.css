@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: #0b1020;
+  color: #e2e8f0;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-orange-400 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-800/60 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .input {
+    @apply block w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-300;
+  }
+  .card {
+    @apply rounded-xl border border-slate-800 bg-slate-900/70 p-6;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+}
+
+.md p { margin: 0.5rem 0; }
+.md ul { margin: 0.5rem 0; padding-left: 1.25rem; list-style: disc; }
+.md li { margin: 0.2rem 0; }
+.md code { font-family: var(--font-mono); font-size: 0.85em; background: rgb(30 41 59); border-radius: 0.3rem; padding: 0.1rem 0.35rem; color: #fdba74; }
+.md pre { margin: 0.75rem 0; background: #020617; border: 1px solid rgb(30 41 59); border-radius: 0.5rem; padding: 0.75rem; overflow-x: auto; }
+.md pre code { background: none; padding: 0; color: #e2e8f0; font-size: 0.8rem; }
+.md strong { color: #f8fafc; }
+.md em { color: #94a3b8; }

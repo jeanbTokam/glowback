@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // JavaLadder is a separate app with its own config.
+    "javaladder/**",
   ]),
 ]);
 
